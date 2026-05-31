@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Bias Checker</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <header class="topbar">
+          <div class="brand-lockup">
+            <img class="brand-logo" src="assets/logo.svg" alt="" />
+            <div>
+              <p class="eyebrow">Ethics review workspace</p>
+              <h1 id="app-title">AI Bias Checker</h1>
+            </div>
+          </div>
+          <div class="score-card" aria-live="polite">
+            <span class="score-label">Risk score</span>
+            <strong id="riskScore">0</strong>
+          </div>
+        </header>
+
+        <div class="checker-grid">
+          <section class="input-panel" aria-labelledby="input-title">
+            <div class="panel-heading">
+              <div>
+                <h2 id="input-title">Review Text</h2>
+                <p>Paste AI-generated text to scan for unfair wording, assumptions, and stereotypes.</p>
+              </div>
+              <button class="icon-button" id="sampleButton" type="button" aria-label="Load sample text" title="Load sample text">
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <label class="sr-only" for="textInput">AI-generated text</label>
+            <textarea id="textInput" spellcheck="true" placeholder="Paste AI-generated text here..."></textarea>
+
+            <div class="action-row">
+              <button id="analyzeButton" class="primary-button" type="button">
+                <i data-lucide="scan-text" aria-hidden="true"></i>
+                Check for Bias
+              </button>
+              <button id="clearButton" class="secondary-button" type="button">
+                <i data-lucide="eraser" aria-hidden="true"></i>
+                Clear
+              </button>
+            </div>
+          </section>
+
+          <section class="result-panel" aria-labelledby="results-title">
+            <div class="panel-heading">
+              <div>
+                <h2 id="results-title">Findings</h2>
+                <p id="summaryText">No scan yet. Results will appear here with categories, safer alternatives, and context.</p>
+              </div>
+            </div>
+
+            <div class="category-strip" id="categoryStrip" aria-label="Bias categories"></div>
+
+            <article class="highlight-box" aria-labelledby="highlight-title">
+              <div class="section-title">
+                <i data-lucide="highlighter" aria-hidden="true"></i>
+                <h3 id="highlight-title">Highlighted Phrases</h3>
+              </div>
+              <div id="highlightedText" class="highlighted-text empty-state">Run a check to see highlighted phrases in context.</div>
+            </article>
+          </section>
+        </div>
+
+        <section class="details-panel" aria-labelledby="details-title">
+          <div class="section-title">
+            <i data-lucide="list-checks" aria-hidden="true"></i>
+            <h2 id="details-title">Suggestions & Explanations</h2>
+          </div>
+          <div id="findingsList" class="findings-list">
+            <div class="empty-card">
+              <i data-lucide="shield-check" aria-hidden="true"></i>
+              <p>Suggestions will appear after the checker finds language that may need a fairness review.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
